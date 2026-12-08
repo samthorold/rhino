@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  # PRs must be up to date and pass before merging, so re-running on main adds
+  # nothing, except when the hook pins change: PRs can only restore caches saved
+  # on main, so this keeps the pre-commit cache warm for them.
+  push:
+    branches: [main]
+    paths: [.pre-commit-config.yaml]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pre-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: astral-sh/setup-uv@v10.3.0
+        with:
+          enable-cache: true
+          cache-dependency-glob: .pre-commit-config.yaml
+
+      - uses: actions/cache@v5.1.0
+        with:
+          path: ~/.cache/pre-commit
+          key: pre-commit-${{ hashFiles('.pre-commit-config.yaml') }}
+
+      # Same command and pre-commit version as locally (see CLAUDE.md).
+      - name: Run pre-commit
+        run: uvx pre-commit@4.7.0 run --all-files --show-diff-on-failure

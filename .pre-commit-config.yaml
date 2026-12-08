@@ -1,0 +1,25 @@
+# Run with `uvx pre-commit@4.7.0 run --all-files`; CI runs exactly that.
+# No Stack is chosen yet, so every tool comes from a pinned remote hook repo.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+      - id: check-added-large-files
+
+  # actionlint shellchecks workflow `run:` steps only when a shellcheck is on
+  # its PATH, so shellcheck-py is installed into the hook's own environment.
+  - repo: https://github.com/Mateusz-Grzelinski/actionlint-py
+    rev: v1.7.12.25
+    hooks:
+      - id: actionlint
+        additional_dependencies: [shellcheck-py==0.11.0.1]
+
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.11.0.1
+    hooks:
+      - id: shellcheck
