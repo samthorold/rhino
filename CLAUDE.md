@@ -8,7 +8,7 @@ An agent-based model of the Lloyd's insurance market, built to test whether capi
 
 ## Guides
 
-The Global, Agentic development and Project knowledge Guides, and the Emergent systems Guide (an agent-based model is an emergent system). No Stack is chosen yet; the Stack's Guide applies once one is.
+The Global, Agentic development and Project knowledge Guides, and the Emergent systems Guide (an agent-based model is an emergent system). The Stack is very likely Rust: when the first code arrives, the Rust Guide applies and its toolchain, hooks and CI replace the no-Stack setup below.
 
 ## How the knowledge is laid out
 
@@ -24,9 +24,8 @@ Work is tracked in the repo's GitHub Issues.
 - **The check is `uvx pre-commit@4.7.0 run --all-files`**, and CI (`.github/workflows/ci.yml`) runs exactly that. pre-commit only sees tracked files, so stage new ones first.
 - **pre-commit is pinned by the version in that command**, here and in `ci.yml`. Change both together.
 - **Every hook is a pinned remote hook repo** (`rev:` in `.pre-commit-config.yaml`): pre-commit-hooks, actionlint (with `shellcheck-py` as an additional dependency) and shellcheck.
-- **Merge only once the CI job `pre-commit` is green** (`gh pr checks <n> --watch`). GitHub doesn't enforce it (see *Deviations*).
+- **The `main` ruleset requires the CI job `pre-commit`**, up to date with `main`, and squash merges through a PR. Renaming the job breaks merging until the ruleset is updated.
 
 ## Deviations
 
-- **No Stack Guide yet, so pre-commit runs through `uvx`** with remote hook repos. When a Stack is chosen, its Guide's setup replaces this.
-- **`main` has no ruleset or branch protection.** The repo is private on a free plan, where GitHub offers neither. If that changes, the ruleset requires the job name `pre-commit`.
+- **No Stack yet, so pre-commit runs through `uvx`** with remote hook repos. The Rust Guide's setup replaces this when the first code arrives.
