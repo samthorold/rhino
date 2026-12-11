@@ -1,2 +1,4 @@
 .DS_Store
 .claude/worktrees/
+# Source texts extracted during research: kept locally, never committed (copyright).
+/research-sources/
